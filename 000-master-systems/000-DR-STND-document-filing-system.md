@@ -1,13 +1,13 @@
-# DOCUMENT FILING SYSTEM STANDARD v4.4 (LLM/AI-ASSISTANT FRIENDLY)
+# DOCUMENT FILING SYSTEM STANDARD v4.6 (LLM/AI-ASSISTANT FRIENDLY)
 
 > **Published mirror.** The canonical live copy of this standard is the `/doc-filing` skill
 > (`~/.claude/skills/doc-filing/references/000-DR-STND-document-filing-system.md`) — update there
 > first, then refresh this snapshot. If the two ever disagree, the skill copy wins.
 
 **Purpose:** Universal, deterministic naming + filing standard for project docs with canonical cross-repo "000-*" standards series
-**Status:** Production Standard (v3-compatible, v4.0-compatible, v4.2-compatible, v4.3-compatible)
-**Last Updated:** 2026-06-19
-**Changelog:** v4.4 adds **disciplined numbered nesting at scale** (flat stays the default; subfolders are coded `NNN-CC-cluster-name/`; `NNN` is one global chronological sequence across the whole tree). **Non-breaking** — flat dirs stay valid. v4.3 migrated the 6767 prefix to 000-* for canonical standards. v4.4 also **drops the never-used byte-identical / shasum cross-repo sync rule** in favor of a single canonical copy (this skill) that other repos mirror by reference, and **defines what a nested folder must be** — a real cluster in one of a fixed set of archetypes (§3.1.2), never a category / doc-type / lifecycle bucket.
+**Status:** Production Standard (v3-compatible, v4.0-compatible, v4.2-compatible, v4.3-compatible, v4.4-compatible, v4.5-compatible)
+**Last Updated:** 2026-12-16
+**Changelog:** v4.6 (owner decision 2026-12-16) registers codes that were already in deliberate, consistent use: the category `RR` (Research & Reconnaissance) with types `LAND`, `INTL`, `BIBL`, `RUNB`, `REFF`; `SPEC`, `DECR` and `STND` under `AT`; and `AUDT` and `EVAL` under `AA` (§4, §5). **Non-breaking** — it only adds valid codes; nothing is renamed. It also states how legacy misnamed files are handled: frozen as a documented exception baseline while every new file must comply (§8). v4.5 (owner decision 2026-10-09) adds one sanctioned exception to the no-doc-type-folder rule: after-action reports may live in `000-docs/000-aars/` at any repository size (§3.1.3); adds `TMPL` to the `AA` types so the after-action template's own name is valid; and makes the after-action report template a versioned canonical reference shipped with this skill (`references/000-AA-TMPL-after-action-report.md`, SemVer). **Non-breaking** — flat AARs stay valid. v4.4 adds **disciplined numbered nesting at scale** (flat stays the default; subfolders are coded `NNN-CC-cluster-name/`; `NNN` is one global chronological sequence across the whole tree). **Non-breaking** — flat dirs stay valid. v4.3 migrated the 6767 prefix to 000-* for canonical standards. v4.4 also **drops the never-used byte-identical / shasum cross-repo sync rule** in favor of a single canonical copy (this skill) that other repos mirror by reference, and **defines what a nested folder must be** — a real cluster in one of a fixed set of archetypes (§3.1.2), never a category / doc-type / lifecycle bucket.
 **Applies To:** All projects in `/home/jeremy/000-projects/` and all canonical standards in the 000-* series
 
 ---
@@ -27,7 +27,8 @@
    `NNN-CC-cluster-name/` folders **only** when `000-docs/` exceeds ~50 files **and** a cluster has
    ~8+ related docs. Folders are coded just like files. Canonical `000-*` standards **always stay at
    the flat root**, never nested. A nested folder must be a **real cluster** in one of the defined
-   archetypes (§3.1.2).
+   archetypes (§3.1.2). **One exception (v4.5):** after-action reports may be filed in
+   `000-docs/000-aars/` at any size (§3.1.3).
 8) **`NNN` is one global chronological sequence** across the flat root **and** every subfolder —
    never per-folder, never reused. **Next number = recursive scan of the whole tree**
    (`find 000-docs -type f`), not `ls` of one directory.
@@ -220,6 +221,25 @@ timeline). When an engagement or initiative ends, the folder **stays** — never
 `archive/`. If a cluster outgrows ~30–40 docs it is usually two subjects — **split by subject** into
 two clusters (each a new `NNN`), never by adding a second level.
 
+### 3.1.3) The `000-aars/` exception (v4.5)
+
+**Owner decision, 2026-10-09.** After-action reports are the one doc-type that may have its own
+folder, because a repository accumulates them steadily (one per epic, phase or incident) and readers
+look for them as a set.
+
+- **Folder name:** exactly `000-docs/000-aars/`. The `000` marks it as the one standard-defined
+  folder; it carries no `CC` code and takes no number from the global sequence.
+- **Any size.** The ~50-file and ~8-doc thresholds do not apply; a repository may open it with its
+  first AAR.
+- **Contents:** only `AA` documents (`NNN-AA-AACR-*`, `NNN-AA-LESN-*`, `NNN-AA-PMRT-*`,
+  `NNN-AA-REPT-*`). Files keep the **global** `NNN`; the folder does not restart numbering.
+- **One level only**, like every other folder; no subfolders inside it.
+- **The template stays at the flat root:** `000-AA-TMPL-after-action-report.md` is a `000-*`
+  canonical document and is never nested.
+- **Choose once per repository.** After a repository opens `000-aars/`, new AARs go there. Existing
+  flat AARs may stay where they are (moving them breaks links); `000-INDEX.md` lists both groups.
+- No other doc-type folder is permitted (`audits/`, `plans/` and similar remain banned, §3.1.2).
+
 ---
 
 ## 3.2) Canonical source of truth (single copy, no byte-sync)
@@ -233,6 +253,16 @@ with the skill, so the skill copy is what actually governs.
 the canonical copy (or keeps a clearly-labeled snapshot with a pointer header) — it does **not**
 maintain a byte-identical duplicate. There is **no shasum drift-check**, and none is required (the
 old byte-identical rule was never used in practice).
+
+**Canonical references shipped with this skill:**
+
+| File | Version | Notes |
+|---|---|---|
+| `references/000-DR-STND-document-filing-system.md` | 4.6 | this standard |
+| `references/000-AA-TMPL-after-action-report.md` | 1.0.0 (SemVer) | the after-action report template; when and which lane are set by the estate AAR standard (`intent-os/000-docs/039-DR-STND-…`) |
+
+A repository that keeps a local copy of a canonical reference keeps it at its `000-docs/` flat root
+as a snapshot with a one-line pointer header naming the version; the skill copy is canonical.
 
 **Updating:** change the canonical skill copy first, then refresh any published snapshot (e.g.
 `prompts-intent-solutions/000-master-systems/`). If a snapshot ever disagrees, the skill copy wins.
@@ -255,6 +285,7 @@ old byte-identical rule was never used in practice).
 | UC | User & Customer |
 | BL | Business & Legal |
 | RL | Research & Learning |
+| RR | Research & Reconnaissance |
 | AA | After Action & Review |
 | WA | Workflows & Automation |
 | DD | Data & Datasets |
@@ -275,7 +306,10 @@ old byte-identical rule was never used in practice).
 PROD, PLAN, RMAP, BREQ, FREQ, SOWK, KPIS, OKRS
 
 ### AT — Architecture & Technical
-ADEC, ARCH, DSGN, APIS, SDKS, INTG, DIAG
+ADEC, ARCH, DSGN, APIS, SDKS, INTG, DIAG, SPEC, DECR, STND
+
+`SPEC` is a normative specification, `DECR` a decision record (the code the
+`exec-decision-council` skill files under), `STND` a technical standard.
 
 ### DC — Development & Code
 DEVN, CODE, LIBR, MODL, COMP, UTIL
@@ -310,8 +344,16 @@ CNTR, NDAS, LICN, CMPL, POLI, TERM, PRIV
 ### RL — Research & Learning
 RSRC, LERN, EXPR, PROP, WHIT, CSES
 
+### RR — Research & Reconnaissance
+LAND, INTL, BIBL, RUNB, REFF
+
+`LAND` is a landscape survey, `INTL` an intelligence brief on an outside system, `BIBL` a
+bibliography, `RUNB` a research runbook, `REFF` a research reference.
+
 ### AA — After Action & Review
-AACR, LESN, PMRT, REPT
+AACR, LESN, PMRT, REPT, TMPL, AUDT, EVAL
+
+`AUDT` is an audit of something already built or run; `EVAL` is an evaluation report.
 
 ### WA — Workflows & Automation
 WFLW, N8NS, AUTO, HOOK
@@ -408,6 +450,18 @@ done
 - **Pilot:** `intent-os` was the pilot for the rule — it adopts v4.4 but stays flat (under
   threshold at ~13 docs).
 
+### v4.5 → v4.6 (registered codes and the legacy baseline — NON-BREAKING, nothing to migrate)
+- **What changed:** the category `RR` and the types `AT-SPEC`, `AT-DECR`, `AT-STND`, `AA-AUDT` and
+  `AA-EVAL` are now listed (§4, §5). They were already used consistently; registering them makes
+  those files compliant as named.
+- **Action required:** **None.** No file is renamed.
+- **Legacy misnamed files:** a repository may freeze the files that already break the filename
+  rules as a **documented exception baseline** when renaming them would break links other
+  documents and outside readers rely on. The baseline is an explicit, reviewed list of paths
+  committed in that repository. It only ever shrinks: a new file is never added to it, and a
+  baseline entry that is renamed or deleted is removed. **Every new document must comply**, and
+  the repository's CI should fail a new document that does not.
+
 ---
 
 ## 9) AI ASSISTANT OPERATING INSTRUCTIONS (STRICT)
@@ -426,13 +480,15 @@ When creating or renaming a document:
    only at scale** — one level into a coded `NNN-CC-cluster-name/` folder when `000-docs/` exceeds
    ~50 files **and** a cluster has ~8+ related docs. **Never nest a `000-*` canonical standard**
    (always flat root). No folders within folders; no uncoded folders.
-7) **After every phase, create an AAR:** `NNN-AA-AACR-phase-<n>-short-description.md`
+7) **After every phase, create an AAR:** `NNN-AA-AACR-phase-<n>-short-description.md`, from the
+   template `references/000-AA-TMPL-after-action-report.md` (full or lightweight lane), at the flat
+   root or in `000-docs/000-aars/` (§3.1.3).
 8) **Regenerate `000-INDEX.md`** (mandatory at the flat root) — group entries by folder when
    folders exist.
 9) **For 000-* files:** Verify content matches canonical source before committing.
 
 ---
 
-**DOCUMENT FILING SYSTEM STANDARD v4.4**
-*Fully compatible with v3.0, v4.0, v4.2, v4.3; optimized for AI assistants and deterministic naming.*
+**DOCUMENT FILING SYSTEM STANDARD v4.6**
+*Fully compatible with v3.0, v4.0, v4.2, v4.3, v4.4, v4.5; optimized for AI assistants and deterministic naming.*
 *v4.4 adds disciplined numbered nesting at scale (flat by default; one global NNN sequence across the whole tree; canonical 000-* always at flat root). Non-breaking — flat dirs stay valid.*
